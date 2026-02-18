@@ -1,0 +1,22 @@
+<h1 class="page-title">RÉSULTAT</h1>
+
+<section class="result-section">
+    <h2>Je parie ma jambe de bois que tu pensais à...</h2>
+
+    <div class="character-card">
+        <h1 class="character-name"><?= htmlspecialchars($character['name']) ?></h1>
+
+        <div class="image-container">
+            <img src="./assets/img/<?= htmlspecialchars($character['picture']) ?>" alt="<?= htmlspecialchars($character['name']) ?>">
+        </div>
+        
+        <?php if (!empty($character['description'])): ?>
+            <p class="character-desc"><?= htmlspecialchars($character['description']) ?></p>
+        <?php endif; ?>
+    </div>
+
+    <div class="actions">
+        <a href="quiz.php" class="btn">Rejouer une partie</a>
+        <a href="index.php" class="btn-link">Retour à l'accueil</a>
+    </div>
+</section>

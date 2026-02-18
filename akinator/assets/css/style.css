@@ -1,0 +1,463 @@
+/* --- IMPORTATION POLICE PIRATE --- */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Lato:wght@300;400;700&display=swap');
+
+:root {
+    --gold: #d4af37;
+    --gold-glow: #fcd34d;
+    --dark-sea: #050b14;
+    --glass-bg: rgba(20, 20, 25, 0.85);
+    --text-main: #e2e8f0;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100vh;
+    background-color: var(--dark-sea);
+    /* Fond dégradé subtil */
+    background-image: radial-gradient(circle at 50% 30%, #1e293b 0%, #000000 100%);
+    font-family: 'Lato', sans-serif;
+    color: var(--text-main);
+    overflow-x: hidden;
+}
+
+/* --- LE CONTENEUR PRINCIPAL --- */
+.main-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 90vh; /* Prend tout l'écran */
+    padding: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+/* --- LE TITRE ÉPIQUE --- */
+.epic-title {
+    font-family: 'Cinzel', serif;
+    font-size: 5rem; /* Très gros */
+    font-weight: 900;
+    text-transform: uppercase;
+    color: transparent;
+    background: linear-gradient(to bottom, #fff, #94a3b8);
+    -webkit-background-clip: text;
+    background-clip: text;
+    letter-spacing: 5px;
+    margin: 0;
+    text-shadow: 0 10px 30px rgba(0,0,0,0.8);
+}
+
+.epic-subtitle {
+    font-family: 'Cinzel', serif;
+    color: var(--gold);
+    font-size: 1.2rem;
+    letter-spacing: 3px;
+    margin-bottom: 40px;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--gold);
+    padding-bottom: 10px;
+}
+
+/* --- LA CARTE "COFFRE" --- */
+.pirate-card {
+    background: var(--glass-bg);
+    padding: 50px;
+    border-radius: 4px;
+    border: 2px solid var(--gold); /* Bordure dorée */
+    box-shadow: 0 0 40px rgba(212, 175, 55, 0.15); /* Lueur dorée */
+    text-align: center;
+    max-width: 450px;
+    width: 100%;
+    position: relative;
+}
+
+/* Les coins décoratifs du cadre (optionnel mais classe) */
+.pirate-card::after {
+    content: '';
+    position: absolute;
+    top: 5px; left: 5px; right: 5px; bottom: 5px;
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    pointer-events: none;
+}
+
+.pirate-text {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 30px;
+    color: #ccc;
+}
+
+/* --- LES BOUTONS --- */
+.btn-group {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.btn {
+    padding: 18px;
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    text-decoration: none;
+    letter-spacing: 1px;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+/* Bouton OR (Principal) */
+.btn-gold {
+    background: linear-gradient(45deg, #d4af37, #fcd34d);
+    color: #000;
+    border: none;
+    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+}
+
+.btn-gold:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(212, 175, 55, 0.6);
+}
+
+/* Bouton FANTÔME (Secondaire) */
+.btn-ghost {
+    background: transparent;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+}
+
+.btn-ghost:hover {
+    background: rgba(212, 175, 55, 0.1);
+    color: #fff;
+}
+
+/* Petit lien invité */
+.guest-link {
+    display: block;
+    margin-top: 20px;
+    color: #666;
+    font-size: 0.85rem;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.guest-link:hover {
+    color: var(--gold);
+}
+.main-header {
+    background-color: rgba(5, 11, 20, 0.95); /* Noir presque opaque */
+    border-bottom: 1px solid #d4af37; /* Ligne dorée en bas */
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between; /* Ecarte le logo et le menu */
+    align-items: center;
+    position: sticky; /* Le menu reste en haut si on scrolle */
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+}
+
+/* Le Logo (Texte AKINATOR) */
+.header-logo {
+    font-family: 'Cinzel', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #fff;
+    text-decoration: none;
+    letter-spacing: 2px;
+    transition: color 0.3s;
+}
+
+.header-logo:hover {
+    color: #d4af37; /* Devient doré au survol */
+    text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+}
+
+/* La Navigation */
+.header-nav {
+    display: flex;
+    align-items: center;
+    gap: 25px; /* Espace entre les liens */
+}
+
+/* Les liens simples */
+.nav-link {
+    font-family: 'Lato', sans-serif;
+    color: #aaa;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    position: relative;
+    transition: color 0.3s;
+}
+
+.nav-link:hover {
+    color: #d4af37; /* Doré */
+}
+
+/* Petit effet de ligne sous le lien au survol */
+.nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -5px;
+    left: 0;
+    background-color: #d4af37;
+    transition: width 0.3s;
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+/* Lien spécial (Mon Carnet) */
+.highlight {
+    color: #fff;
+}
+
+/* Bouton spécial (Inscription) */
+.nav-button {
+    background: linear-gradient(45deg, #d4af37, #fcd34d);
+    color: #000;
+    padding: 8px 20px;
+    border-radius: 2px;
+    text-decoration: none;
+    font-weight: bold;
+    font-family: 'Cinzel', serif;
+    text-transform: uppercase;
+    transition: transform 0.2s;
+}
+
+.nav-button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+}
+
+/* Footer (en bas) */
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #555;
+    font-size: 0.8rem;
+    border-top: 1px solid #222;
+    margin-top: auto; /* Pousse le footer tout en bas */
+}
+
+/* --- STYLE DE LA PAGE QUIZ (Sans mascotte ni animation) --- */
+
+.quiz-mode {
+    justify-content: center; /* Centre le contenu verticalement */
+    padding-top: 0;
+}
+
+/* On supprime les styles spécifiques à l'image flottante */
+.floating-head {
+    display: none; /* Cache complètement l'image */
+}
+
+/* La carte question spécifique */
+.question-card {
+    padding-top: 50px; /* Moins de padding sans la tête */
+    min-width: 300px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.big-question {
+    font-size: 2rem;
+    color: #fff;
+    font-family: 'Cinzel', serif;
+    margin-bottom: 40px;
+    line-height: 1.4;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+}
+
+/* Les boutons de réponse */
+.answer-group {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.btn-answer {
+    padding: 20px 40px;
+    font-size: 1.5rem;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    font-family: 'Cinzel', serif;
+    min-width: 150px;
+    color: white;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+}
+
+.btn-answer:hover {
+    transform: scale(1.05);
+    filter: brightness(1.1);
+}
+
+/* Bouton OUI (Vert Émeraude) */
+.btn-yes {
+    background: linear-gradient(135deg, #10b981, #047857);
+    box-shadow: 0 0 15px rgba(16, 185, 129, 0.4);
+    border: 1px solid #34d399;
+}
+
+/* Bouton NON (Rouge Sang) */
+.btn-no {
+    background: linear-gradient(135deg, #ef4444, #b91c1c);
+    box-shadow: 0 0 15px rgba(239, 68, 68, 0.4);
+    border: 1px solid #f87171;
+}
+
+/* Lien abandon */
+.abandon-link {
+    margin-top: 40px;
+    color: #666;
+    text-decoration: underline;
+    font-size: 0.9rem;
+    transition: color 0.3s;
+}
+
+.abandon-link:hover {
+    color: #ef4444;
+}
+
+/* --- STYLE QUIZ ÉPURÉ --- */
+
+.quiz-mode {
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Centre verticalement */
+    align-items: center;
+    min-height: 80vh; /* Prend presque tout l'écran */
+}
+
+.question-card {
+    width: 100%;
+    max-width: 700px; /* Largeur confortable */
+    padding: 60px 40px;
+    background-color: rgba(10, 15, 25, 0.95); /* Fond sombre uni */
+    border: 1px solid #d4af37; /* Bordure dorée fine */
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.8);
+    margin-bottom: 20px;
+}
+
+.epic-subtitle {
+    color: #d4af37;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+    opacity: 0.8;
+}
+
+.big-question {
+    font-family: 'Cinzel', serif;
+    font-size: 2.2rem;
+    color: #ffffff;
+    line-height: 1.4;
+    margin-bottom: 50px;
+}
+
+.answer-group {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+}
+
+.btn-answer {
+    padding: 15px 50px;
+    font-size: 1.2rem;
+    font-family: 'Cinzel', serif;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.2s ease;
+    text-transform: uppercase;
+    min-width: 140px;
+}
+
+/* Bouton OUI : Blanc cassé, devient Doré au survol */
+.btn-yes {
+    background: transparent;
+    border: 2px solid #fff;
+    color: #fff;
+}
+.btn-yes:hover {
+    background: #fff;
+    color: #000;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+}
+
+/* Bouton NON : Transparent, devient Rouge au survol */
+.btn-no {
+    background: transparent;
+    border: 2px solid #ef4444;
+    color: #ef4444;
+}
+.btn-no:hover {
+    background: #ef4444;
+    color: #fff;
+    box-shadow: 0 0 15px rgba(239, 68, 68, 0.5);
+}
+
+.abandon-link {
+    color: #555;
+    font-size: 0.8rem;
+    text-decoration: none;
+    margin-top: 20px;
+}
+.abandon-link:hover { text-decoration: underline; }
+
+.error-msg { color: #ff4444; font-size: 1rem; font-family: sans-serif; }
+
+.result-section {
+    text-align: center;
+    color: white;
+    padding: 2rem;
+}
+
+.character-name {
+    color: #4CAF50; 
+    font-size: 3rem;
+    margin: 1rem 0;
+    text-shadow: 2px 2px 4px #000;
+}
+
+.image-container img {
+    max-width: 300px;
+    border: 4px solid #d4af37;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.8);
+}
+
+.actions {
+    margin-top: 2rem;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.btn {
+    background-color: #d4af37;
+    color: black;
+    padding: 10px 20px;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 5px;
+}
+
+.btn-link {
+    color: white;
+    text-decoration: underline;
+    padding: 10px 20px;
+}

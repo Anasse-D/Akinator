@@ -1,0 +1,33 @@
+<div class="home-container" style="text-align: center;">
+
+    <img src="assets/img/logo2.png" alt="Akinator" style="width: 200px; height: auto; margin-bottom: 20px;">
+
+
+    <div class="main-container">
+    
+    <h1 class="epic-title">JACKINATOR</h1>
+    <div class="epic-subtitle">Édition des Caraïbes</div>
+
+    <div class="pirate-card">
+        
+        <p class="pirate-text">
+            Holà moussaillon !<br>
+            Je suis le Génie des mers.<br>
+            Pense à un pirate célèbre, je le retrouverai...<br>
+            <em style="color: #d4af37;">Si tu l'oses.</em>
+        </p>
+
+        <div class="btn-group">
+            <?php if (isset($_SESSION['user_id'])): ?>
+                <a href="quiz.php" class="btn btn-gold">DÉFIER LE GÉNIE</a>
+                <a href="account.php" class="btn btn-ghost">MA CABINE (COMPTE)</a>
+            <?php else: ?>
+                <a href="login.php" class="btn btn-gold">MONTER À BORD (CONNEXION)</a>
+                <a href="register.php" class="btn btn-ghost">SIGNER LE REGISTRE</a>
+                <a href="quiz.php" class="guest-link">Jouer discrètement (Invité)</a>
+            <?php endif; ?>
+        </div>
+
+    </div>
+
+</div>

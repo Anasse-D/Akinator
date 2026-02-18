@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akinator des Caraïbes</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <a href="index.php" class="header-logo">
+            JACKINATOR
+        </a>
+
+        <nav class="header-nav">
+            <a href="index.php" class="nav-link">Le Navire</a>
+            
+            <?php if (isset($_SESSION['user_id'])): ?>
+                <a href="quiz.php" class="nav-link">Jouer</a>
+                <a href="account.php" class="nav-link highlight">Mon Carnet</a>
+                <a href="logout.php" class="nav-link logout">Quitter</a>
+            <?php else: ?>
+                <a href="login.php" class="nav-link">Connexion</a>
+                <a href="register.php" class="nav-button">S'enrôler</a>
+            <?php endif; ?>
+        </nav>
+    </header>
+
+    <main>
+        <?php include $template; ?>
+    </main>
+
+    <footer>
+        <p>&copy; 3W Academy Akinator Anasse Demim</p>
+    </footer>
+
+</body>
+</html>

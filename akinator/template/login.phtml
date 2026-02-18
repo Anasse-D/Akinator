@@ -1,0 +1,19 @@
+<h1 class="page-title">CONNEXION</h1>
+
+<div class="card">
+    <?php if (isset($error)): ?>
+        <p style="color: red; margin-bottom: 10px;"><?= $error ?></p>
+    <?php endif; ?>
+
+    <form action="login.php" method="POST">
+        <div class="form-group">
+            <label>Email</label>
+            <input type="email" name="email" class="form-control" required>
+        </div>
+        <div class="form-group">
+            <label>Mot de passe</label>
+            <input type="password" name="password" class="form-control" required>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%; margin-top:10px;">Embarquer</button>
+    </form>
+</div>

@@ -1,0 +1,33 @@
+<div class="main-container quiz-mode">
+
+    <div class="pirate-card question-card">
+        <h3 class="epic-subtitle">QUESTION DU CAPITAINE</h3>
+        
+        <p class="big-question">
+            <?php if (isset($question) && !empty($question)): ?>
+                <?= htmlspecialchars($question['question'] ?? $question['sentence'] ?? $question['text'] ?? 'Erreur lecture BDD') ?>
+            <?php else: ?>
+                <span class="error-msg">⚠️ Erreur : Impossible de lire la question (ID: <?= $_SESSION['current_question'] ?? 'Inconnu' ?>)</span>
+            <?php endif; ?>
+        </p>
+
+        <form action="quiz.php" method="POST" class="answer-group">
+            
+            <?php if (isset($question['id'])): ?>
+                <input type="hidden" name="question_id" value="<?= $question['id'] ?>">
+            <?php endif; ?>
+
+            <button type="submit" name="response" value="oui" class="btn btn-answer btn-yes">
+                OUI
+            </button>
+
+            <button type="submit" name="response" value="non" class="btn btn-answer btn-no">
+                NON
+            </button>
+            
+        </form>
+    </div>
+
+    <a href="index.php" class="abandon-link">Abandonner le navire</a>
+
+</div>
